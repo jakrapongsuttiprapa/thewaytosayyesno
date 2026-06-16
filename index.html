@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #07111f;
+      --panel: #101b2d;
+      --panel2: #14233a;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --line: #25364f;
+      --blue: #38bdf8;
+      --green: #4ade80;
+      --yellow: #facc15;
+      --red: #fb7185;
+      --purple: #818cf8;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      font-family: Arial, 'Noto Sans Thai', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      background:
+        linear-gradient(135deg, #07111f 0%, #0f172a 55%, #1e1b4b 100%);
+    }
+
+    .app {
+      width: min(1080px, 94%);
+      margin: 0 auto;
+      padding: 20px 0 40px;
+    }
+
+    .hero {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,.22);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, .14);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, .35);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    h1 {
+      margin: 12px 0 8px;
+      font-size: clamp(26px, 4vw, 44px);
+      line-height: 1.1;
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .game-icon {
+      width: 92px;
+      height: 92px;
+      border-radius: 24px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      font-size: 46px;
+      box-shadow: 0 10px 22px rgba(56,189,248,.22);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin: 16px 0;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn,
+    .btn {
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: .12s ease;
+    }
+
+    .tab-btn {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .tab-btn.active {
+      background: var(--blue);
+      color: #06121f;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--yellow), var(--red));
+      color: #07111f;
+    }
+
+    .btn:hover,
+    .tab-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn.dark {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: white;
+    }
+
+    .btn.green {
+      background: linear-gradient(135deg, var(--green), var(--blue));
+      color: #052e16;
+    }
+
+    .btn.gray {
+      background: #334155;
+      color: white;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 24px rgba(0,0,0,.18);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    label.form-label {
+      display: block;
+      font-weight: 900;
+      margin-bottom: 8px;
+      color: #e0f2fe;
+    }
+
+    select,
+    input[type="password"] {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #0b1220;
+      color: white;
+      font-size: 16px;
+      outline: none;
+    }
+
+    select:focus,
+    input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(56,189,248,.16);
+    }
+
+    .warning-strip {
+      margin-top: 16px;
+      padding: 13px 14px;
+      border-radius: 16px;
+      background: rgba(250,204,21,.10);
+      border: 1px solid rgba(250,204,21,.28);
+      color: #fde68a;
+      line-height: 1.6;
+      font-weight: 800;
+    }
+
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .hud-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .hud-label {
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .hud-value {
+      font-size: 22px;
+      font-weight: 1000;
+    }
+
+    .timer-danger {
+      color: var(--red);
+    }
+
+    .progress {
+      height: 12px;
+      border-radius: 999px;
+      background: #1e293b;
+      overflow: hidden;
+      margin: 10px 0 12px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), var(--green), var(--yellow));
+      transition: width .16s ease;
+    }
+
+    .quiz-stage {
+      min-height: 420px;
+    }
+
+    .question-card {
+      background: var(--panel2);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+    }
+
+    .question-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .question-pill {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(56,189,248,.16);
+      color: #bae6fd;
+      border: 1px solid rgba(56,189,248,.28);
+      font-weight: 900;
+    }
+
+    .question-text {
+      font-size: 22px;
+      line-height: 1.5;
+      font-weight: 1000;
+      margin: 14px 0 18px;
+    }
+
+    .choices {
+      display: grid;
+      gap: 12px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 15px;
+      background: #0b1220;
+      color: #e2e8f0;
+      font-size: 16px;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      transition: background .12s ease, border-color .12s ease, transform .12s ease;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--blue);
+      background: #111c2f;
+    }
+
+    .choice-btn.selected {
+      background: rgba(56,189,248,.18);
+      border-color: var(--blue);
+      color: white;
+    }
+
+    .quiz-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .status {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 16px;
+      display: none;
+      line-height: 1.6;
+      font-weight: 900;
+    }
+
+    .status.success {
+      display: block;
+      background: rgba(74,222,128,.14);
+      color: #bbf7d0;
+      border: 1px solid rgba(74,222,128,.30);
+    }
+
+    .status.warn {
+      display: block;
+      background: rgba(250,204,21,.14);
+      color: #fde68a;
+      border: 1px solid rgba(250,204,21,.30);
+    }
+
+    .status.error {
+      display: block;
+      background: rgba(251,113,133,.14);
+      color: #fecaca;
+      border: 1px solid rgba(251,113,133,.30);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .summary-box {
+      background: #0b1220;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .summary-box .num {
+      font-size: 26px;
+      font-weight: 1000;
+      color: #7dd3fc;
+    }
+
+    .summary-box .label {
+      color: #cbd5e1;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 850px;
+      background: #0b1220;
+    }
+
+    th,
+    td {
+      padding: 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      font-size: 14px;
+      vertical-align: top;
+    }
+
+    th {
+      background: #111827;
+      color: #bae6fd;
+    }
+
+    .risk-low {
+      color: #bbf7d0;
+      font-weight: 900;
+    }
+
+    .risk-high {
+      color: #fecaca;
+      font-weight: 900;
+    }
+
+    .toast-wrap {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 9999;
+      display: grid;
+      gap: 10px;
+      width: min(360px, calc(100vw - 32px));
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: #111827;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 13px 14px;
+      box-shadow: 0 12px 28px rgba(0,0,0,.30);
+    }
+
+    .toast-title {
+      color: #fde68a;
+      font-weight: 1000;
+      margin-bottom: 4px;
+    }
+
+    .toast-msg {
+      color: #cbd5e1;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 760px) {
+      .hero,
+      .grid,
+      .hud,
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .game-icon {
+        width: 72px;
+        height: 72px;
+        font-size: 36px;
+      }
+
+      .question-text {
+        font-size: 19px;
+      }
+
+      .card,
+      .hero,
+      .question-card {
+        padding: 18px;
+      }
+
+      .btn:hover,
+      .tab-btn:hover,
+      .choice-btn:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <header class="hero">
+      <div>
+        <div class="badge">Ultra Smooth Game Quiz Mode</div>
+        <h1>The Way to Say Yes and No</h1>
+        <p class="subtitle">
+          ระบบสอบเก็บคะแนน 20 ข้อ แบบลื่นไหล แสดงทีละข้อ ลดอาการกระตุกบน Chromebook และมือถือ
+        </p>
+      </div>
+      <div class="game-icon">🎮</div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('student')">🎯 ห้องสอบนักเรียน</button>
+      <button class="tab-btn" onclick="showTab('admin')">🛡️ หน้าแอดมิน</button>
+    </div>
+
+    <section id="studentTab">
+      <div id="startPanel" class="card">
+        <h2>เข้าสู่สนามสอบ</h2>
+        <p class="subtitle">เลือกชั้นและชื่อของนักเรียน จากนั้นกดเริ่มสอบ</p>
+
+        <div class="grid" style="margin-top:16px;">
+          <div>
+            <label class="form-label">เลือกชั้น</label>
+            <select id="classSelect" onchange="loadStudents()">
+              <option value="">กำลังโหลด...</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="form-label">เลือกชื่อนักเรียน</label>
+            <select id="studentSelect">
+              <option value="">กรุณาเลือกชั้นก่อน</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="warning-strip">
+          🛡️ ระบบป้องกันการทุจริต: ห้ามสลับแท็บ ห้ามออกจาก Fullscreen ห้ามคลิกขวา ห้าม Copy/Paste ห้ามเปิด DevTools และห้ามออกจากหน้าเว็บระหว่างสอบ
+        </div>
+
+        <div style="margin-top:18px;">
+          <button id="startBtn" class="btn green" onclick="startQuiz()">🚀 เริ่มสอบ</button>
+        </div>
+
+        <div id="studentStatus" class="status"></div>
+      </div>
+
+      <div id="quizPanel" class="hidden">
+        <div class="hud">
+          <div class="hud-box">
+            <div class="hud-label">Player</div>
+            <div id="playerName" class="hud-value">-</div>
+          </div>
+
+          <div class="hud-box">
+            <div class="hud-label">Time Left</div>
+            <div id="timer" class="hud-value">00:00</div>
+          </div>
+
+          <div class="hud-box">
+            <div class="hud-label">Anti-Cheat Warning</div>
+            <div id="warningCount" class="hud-value">0/3</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Mission Progress</h2>
+          <div class="progress">
+            <div id="progressBar" class="progress-bar"></div>
+          </div>
+          <p id="progressText" class="subtitle">ตอบแล้ว 0/20 ข้อ</p>
+        </div>
+
+        <div class="card quiz-stage">
+          <div id="quizBox"></div>
+          <div id="quizStatus" class="status"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="adminTab" class="hidden">
+      <div class="card">
+        <h2>หน้าแอดมิน</h2>
+        <p class="subtitle">ดูคะแนนทั้งหมด พร้อมสถานะความเสี่ยงจากระบบ Anti-Cheat</p>
+
+        <div class="grid">
+          <div>
+            <label class="form-label">Admin PIN</label>
+            <input id="adminPin" type="password" placeholder="กรอก PIN">
+          </div>
+
+          <div style="display:flex; align-items:end; gap:10px; flex-wrap:wrap;">
+            <button class="btn dark" onclick="loadAdmin()">ดูข้อมูล</button>
+            <button class="btn" onclick="downloadCSV()">ดาวน์โหลด CSV</button>
+          </div>
+        </div>
+
+        <div id="adminStatus" class="status"></div>
+      </div>
+
+      <div id="adminResult" class="card hidden"></div>
+    </section>
+  </div>
+
+  <div id="toastWrap" class="toast-wrap"></div>
+
+  <script>
+    let TOKEN = '';
+    let QUESTIONS = [];
+    let TIME_LIMIT = 20 * 60;
+    let MAX_WARNINGS = 3;
+
+    let quizStarted = false;
+    let submitted = false;
+    let timerInterval = null;
+    let remainingSeconds = 0;
+
+    let currentIndex = 0;
+    let answersMap = {};
+
+    let violationCount = 0;
+    let securityFlags = [];
+    let lastViolationAt = {};
+    let ADMIN_ROWS = [];
+
+    /************ ตั้งค่าการเชื่อมต่อ Apps Script Web App ************/
+    // วางลิงก์ที่ได้จากการ Deploy > New deployment > Web app ใน Apps Script ตรงนี้
+    // ตัวอย่างรูปแบบ: https://script.google.com/macros/s/XXXXXXXXXXXXXXXXXXXXXXXX/exec
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzb-6aAfq5SbXOnWC_lOeA68hU3KqpskbrzOzQwJmYB0vmWPvAUhqvrsCQ24zjQ6DJV/exec';
+
+    function callApi(action, params) {
+      if (!API_URL || API_URL.indexOf('PASTE_YOUR') === 0) {
+        return Promise.reject(new Error('ยังไม่ได้ตั้งค่า API_URL กรุณาแก้ค่า API_URL ที่ด้านบนของไฟล์นี้ให้เป็นลิงก์ Web App ที่ Deploy จาก Apps Script'));
+      }
+
+      return fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: action, params: params })
+      })
+        .then(res => res.json())
+        .then(json => {
+          if (json && json.ok) return json.result;
+          throw new Error((json && json.message) || 'เกิดข้อผิดพลาดจากระบบ');
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+
+    function init() {
+      installAntiCheatGuards();
+
+      callApi('getInitialData')
+        .then(data => {
+          TIME_LIMIT = data.config.timeLimitSeconds;
+          MAX_WARNINGS = data.config.maxWarnings;
+          renderClasses(data.classes || []);
+        })
+        .catch(err => {
+          showStatus('studentStatus', err.message || err, 'error');
+        });
+    }
+
+    function showTab(tab) {
+      document.getElementById('studentTab').classList.toggle('hidden', tab !== 'student');
+      document.getElementById('adminTab').classList.toggle('hidden', tab !== 'admin');
+
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+
+      if (tab === 'student') buttons[0].classList.add('active');
+      if (tab === 'admin') buttons[1].classList.add('active');
+    }
+
+    function renderClasses(classes) {
+      const classSelect = document.getElementById('classSelect');
+      classSelect.innerHTML = '<option value="">-- เลือกชั้น --</option>';
+
+      classes.forEach(cls => {
+        const opt = document.createElement('option');
+        opt.value = cls;
+        opt.textContent = cls;
+        classSelect.appendChild(opt);
+      });
+    }
+
+    function loadStudents() {
+      const className = document.getElementById('classSelect').value;
+      const studentSelect = document.getElementById('studentSelect');
+
+      studentSelect.innerHTML = '<option value="">กำลังโหลด...</option>';
+
+      if (!className) {
+        studentSelect.innerHTML = '<option value="">กรุณาเลือกชั้นก่อน</option>';
+        return;
+      }
+
+      callApi('getStudentsByClass', className)
+        .then(names => {
+          studentSelect.innerHTML = '<option value="">-- เลือกชื่อนักเรียน --</option>';
+
+          names.forEach(name => {
+            const opt = document.createElement('option');
+            opt.value = name;
+            opt.textContent = name;
+            studentSelect.appendChild(opt);
+          });
+
+          if (!names.length) {
+            studentSelect.innerHTML = '<option value="">ไม่พบรายชื่อในชั้นนี้</option>';
+          }
+        })
+        .catch(err => {
+          studentSelect.innerHTML = '<option value="">โหลดรายชื่อไม่สำเร็จ</option>';
+          showStatus('studentStatus', err.message || err, 'error');
+        });
+    }
+
+    async function startQuiz() {
+      const className = document.getElementById('classSelect').value;
+      const studentName = document.getElementById('studentSelect').value;
+
+      if (!className) {
+        showStatus('studentStatus', 'กรุณาเลือกชั้น', 'warn');
+        return;
+      }
+
+      if (!studentName) {
+        showStatus('studentStatus', 'กรุณาเลือกชื่อนักเรียน', 'warn');
+        return;
+      }
+
+      const startBtn = document.getElementById('startBtn');
+      startBtn.disabled = true;
+      startBtn.textContent = 'กำลังโหลดข้อสอบ...';
+
+      await requestFullScreenMode();
+
+      callApi('startQuizSession', {
+        className: className,
+        studentName: studentName
+      })
+        .then(res => {
+          startBtn.disabled = false;
+          startBtn.textContent = '🚀 เริ่มสอบ';
+
+          if (!res.ok) {
+            showStatus('studentStatus', res.message, 'warn');
+            return;
+          }
+
+          TOKEN = res.token;
+          QUESTIONS = res.questions || [];
+          TIME_LIMIT = res.timeLimitSeconds;
+          MAX_WARNINGS = res.maxWarnings;
+
+          quizStarted = true;
+          submitted = false;
+          remainingSeconds = TIME_LIMIT;
+          currentIndex = 0;
+          answersMap = {};
+          violationCount = 0;
+          securityFlags = [];
+          lastViolationAt = {};
+
+          document.getElementById('warningCount').textContent = `0/${MAX_WARNINGS}`;
+          document.getElementById('startPanel').classList.add('hidden');
+          document.getElementById('quizPanel').classList.remove('hidden');
+          document.getElementById('playerName').textContent = res.studentName;
+
+          renderCurrentQuestion();
+          updateProgress();
+          startTimer();
+
+          showToast('เริ่มสอบแล้ว', 'ระบบแสดงทีละข้อเพื่อความลื่นไหล');
+        })
+        .catch(err => {
+          startBtn.disabled = false;
+          startBtn.textContent = '🚀 เริ่มสอบ';
+          showStatus('studentStatus', err.message || err, 'error');
+        });
+    }
+
+    async function requestFullScreenMode() {
+      try {
+        const el = document.documentElement;
+        if (el.requestFullscreen) await el.requestFullscreen();
+        else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
+      } catch (e) {}
+    }
+
+    function renderCurrentQuestion() {
+      const box = document.getElementById('quizBox');
+
+      if (!QUESTIONS.length) {
+        box.innerHTML = '<p>ไม่พบข้อสอบ</p>';
+        return;
+      }
+
+      const q = QUESTIONS[currentIndex];
+      const selected = answersMap[q.no] || '';
+
+      const choicesHtml = q.choices.map(choice => {
+        const active = selected === choice.label ? 'selected' : '';
+        return `
+          <button type="button" class="choice-btn ${active}" onclick="selectAnswer('${q.no}', '${choice.label}')">
+            <b>${choice.label}.</b> ${escapeHtml(choice.text)}
+          </button>
+        `;
+      }).join('');
+
+      box.innerHTML = `
+        <div class="question-card">
+          <div class="question-top">
+            <span class="question-pill">ข้อที่ ${currentIndex + 1} / ${QUESTIONS.length}</span>
+            <span class="question-pill">ตอบแล้ว ${Object.keys(answersMap).length} ข้อ</span>
+          </div>
+
+          <div class="question-text">${escapeHtml(q.question)}</div>
+
+          <div class="choices">
+            ${choicesHtml}
+          </div>
+
+          <div class="quiz-nav">
+            <button type="button" class="btn gray" onclick="prevQuestion()" ${currentIndex === 0 ? 'disabled' : ''}>ย้อนกลับ</button>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn dark" onclick="nextQuestion()" ${currentIndex === QUESTIONS.length - 1 ? 'disabled' : ''}>ข้อต่อไป</button>
+              <button type="button" class="btn" onclick="manualSubmit()">🏆 ส่งคำตอบ</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectAnswer(no, label) {
+      answersMap[no] = label;
+      updateProgress();
+      renderCurrentQuestion();
+    }
+
+    function nextQuestion() {
+      if (currentIndex < QUESTIONS.length - 1) {
+        currentIndex++;
+        renderCurrentQuestion();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderCurrentQuestion();
+      }
+    }
+
+    function updateProgress() {
+      const answered = Object.keys(answersMap).length;
+      const total = QUESTIONS.length || 1;
+      const percent = Math.round((answered / total) * 100);
+
+      document.getElementById('progressBar').style.width = percent + '%';
+      document.getElementById('progressText').textContent = `ตอบแล้ว ${answered}/${total} ข้อ`;
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      updateTimerDisplay();
+
+      timerInterval = setInterval(() => {
+        if (!quizStarted || submitted) return;
+
+        remainingSeconds--;
+        updateTimerDisplay();
+
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          recordFlagOnly('TIME_UP', 'หมดเวลาทำข้อสอบ ระบบส่งคำตอบอัตโนมัติ');
+          autoSubmit('หมดเวลาทำข้อสอบ ระบบส่งคำตอบอัตโนมัติ');
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const timer = document.getElementById('timer');
+      const m = Math.floor(Math.max(remainingSeconds, 0) / 60);
+      const s = Math.max(remainingSeconds, 0) % 60;
+
+      timer.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+
+      if (remainingSeconds <= 60) timer.classList.add('timer-danger');
+      else timer.classList.remove('timer-danger');
+    }
+
+    function manualSubmit() {
+      const missing = QUESTIONS
+        .filter(q => !answersMap[q.no])
+        .map((q, i) => QUESTIONS.indexOf(q) + 1);
+
+      if (missing.length) {
+        showStatus('quizStatus', 'กรุณาตอบให้ครบทุกข้อ ยังขาดข้อที่: ' + missing.join(', '), 'warn');
+        showToast('ยังตอบไม่ครบ', 'เหลือข้อที่ยังไม่ได้ตอบ: ' + missing.join(', '));
+        return;
+      }
+
+      submitQuiz(false);
+    }
+
+    function autoSubmit(reason) {
+      if (submitted) return;
+      showToast('ระบบส่งคำตอบอัตโนมัติ', reason);
+      submitQuiz(true);
+    }
+
+    function submitQuiz(autoSubmitMode) {
+      if (submitted) return;
+
+      submitted = true;
+      clearInterval(timerInterval);
+
+      const answers = {};
+      QUESTIONS.forEach(q => {
+        answers[q.no] = answersMap[q.no] || '';
+      });
+
+      showStatus('quizStatus', 'กำลังบันทึกคะแนน...', 'warn');
+
+      callApi('submitQuiz', {
+        token: TOKEN,
+        answers: answers,
+        security: {
+          autoSubmit: autoSubmitMode,
+          violationCount: violationCount,
+          flags: securityFlags,
+          userAgent: navigator.userAgent,
+          fullscreen: !!document.fullscreenElement
+        }
+      })
+        .then(res => {
+          if (!res.ok) {
+            showStatus('quizStatus', res.message, 'warn');
+            return;
+          }
+
+          const riskText = res.violationCount > 0
+            ? `ระบบพบพฤติกรรมเสี่ยง ${res.violationCount} ครั้ง`
+            : 'ไม่พบพฤติกรรมเสี่ยง';
+
+          showStatus(
+            'quizStatus',
+            `ส่งคำตอบสำเร็จ คะแนนของคุณคือ ${res.score}/${res.maxScore} คะแนน (${res.percent}%) | ${riskText}`,
+            res.violationCount > 0 ? 'warn' : 'success'
+          );
+
+          showToast('ส่งคำตอบสำเร็จ', `คะแนน ${res.score}/${res.maxScore} คะแนน`);
+        })
+        .catch(err => {
+          submitted = false;
+          showStatus('quizStatus', err.message || err, 'error');
+        });
+    }
+
+    function installAntiCheatGuards() {
+      document.addEventListener('contextmenu', e => {
+        if (!quizStarted || submitted) return;
+        e.preventDefault();
+        recordViolation('RIGHT_CLICK', 'พยายามคลิกขวาระหว่างทำข้อสอบ');
+      });
+
+      document.addEventListener('copy', e => {
+        if (!quizStarted || submitted) return;
+        e.preventDefault();
+        recordViolation('COPY_BLOCKED', 'พยายามคัดลอกข้อความ');
+      });
+
+      document.addEventListener('paste', e => {
+        if (!quizStarted || submitted) return;
+        e.preventDefault();
+        recordViolation('PASTE_BLOCKED', 'พยายามวางข้อความ');
+      });
+
+      document.addEventListener('keydown', e => {
+        if (!quizStarted || submitted) return;
+
+        const key = e.key.toLowerCase();
+
+        const blocked =
+          key === 'f12' ||
+          (e.ctrlKey && e.shiftKey && ['i', 'j', 'c'].includes(key)) ||
+          (e.ctrlKey && ['u', 's', 'p', 'c', 'v', 'x', 'a'].includes(key)) ||
+          key === 'printscreen';
+
+        if (blocked) {
+          e.preventDefault();
+          recordViolation('BLOCKED_KEY', 'กดปุ่มลัดที่ไม่อนุญาตระหว่างสอบ');
+        }
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (!quizStarted || submitted) return;
+        if (document.hidden) {
+          recordViolation('TAB_SWITCH', 'ออกจากแท็บข้อสอบหรือสลับไปหน้าอื่น');
+        }
+      });
+
+      document.addEventListener('fullscreenchange', () => {
+        if (!quizStarted || submitted) return;
+        if (!document.fullscreenElement) {
+          recordViolation('EXIT_FULLSCREEN', 'ออกจากโหมดเต็มหน้าจอระหว่างสอบ');
+        }
+      });
+
+      window.addEventListener('beforeunload', e => {
+        if (quizStarted && !submitted) {
+          recordFlagOnly('LEAVE_PAGE_ATTEMPT', 'พยายามออกจากหน้าเว็บก่อนส่งข้อสอบ');
+          e.preventDefault();
+          e.returnValue = '';
+        }
+      });
+    }
+
+    function recordViolation(type, message) {
+      if (!quizStarted || submitted) return;
+
+      const now = Date.now();
+
+      if (lastViolationAt[type] && now - lastViolationAt[type] < 8000) {
+        return;
+      }
+
+      lastViolationAt[type] = now;
+      violationCount++;
+
+      securityFlags.push({
+        type: type,
+        message: message,
+        time: new Date().toISOString()
+      });
+
+      document.getElementById('warningCount').textContent = `${violationCount}/${MAX_WARNINGS}`;
+
+      showToast(
+        'Anti-Cheat Alert',
+        `${message} | ครั้งที่ ${violationCount}/${MAX_WARNINGS}`
+      );
+
+      if (violationCount >= MAX_WARNINGS) {
+        recordFlagOnly('AUTO_SUBMIT_BY_SECURITY', 'ครบจำนวนแจ้งเตือน ระบบส่งคำตอบอัตโนมัติ');
+        autoSubmit('ระบบตรวจพบพฤติกรรมเสี่ยงครบจำนวนที่กำหนด');
+      }
+    }
+
+    function recordFlagOnly(type, message) {
+      securityFlags.push({
+        type: type,
+        message: message,
+        time: new Date().toISOString()
+      });
+    }
+
+    function showToast(title, message, duration = 3000) {
+      const wrap = document.getElementById('toastWrap');
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+
+      toast.innerHTML = `
+        <div class="toast-title">${escapeHtml(title)}</div>
+        <div class="toast-msg">${escapeHtml(message)}</div>
+      `;
+
+      wrap.appendChild(toast);
+
+      setTimeout(() => {
+        toast.remove();
+      }, duration);
+    }
+
+    function loadAdmin() {
+      const pin = document.getElementById('adminPin').value;
+      showStatus('adminStatus', 'กำลังโหลดข้อมูล...', 'warn');
+
+      callApi('getAdminData', pin)
+        .then(data => {
+          document.getElementById('adminStatus').className = 'status';
+          renderAdmin(data);
+        })
+        .catch(err => {
+          showStatus('adminStatus', err.message || err, 'error');
+        });
+    }
+
+    function renderAdmin(data) {
+      ADMIN_ROWS = data.rows || [];
+
+      const result = document.getElementById('adminResult');
+      result.classList.remove('hidden');
+
+      const summary = data.summary || {};
+      const rows = ADMIN_ROWS;
+
+      const tableRows = rows.length
+        ? rows.map(r => {
+          const riskClass = r.violationCount > 0 ? 'risk-high' : 'risk-low';
+          const riskText = r.violationCount > 0 ? `เสี่ยง ${r.violationCount} ครั้ง` : 'ปกติ';
+
+          return `
+            <tr>
+              <td>${r.no}</td>
+              <td>${escapeHtml(r.timestamp)}</td>
+              <td>${escapeHtml(r.className)}</td>
+              <td>${escapeHtml(r.studentName)}</td>
+              <td><b>${r.score}/${r.maxScore}</b></td>
+              <td>${r.percent}%</td>
+              <td>${r.durationSeconds} วิ</td>
+              <td class="${riskClass}">${riskText}</td>
+              <td>${escapeHtml(r.status)}</td>
+              <td>${escapeHtml(r.flags)}</td>
+            </tr>
+          `;
+        }).join('')
+        : '<tr><td colspan="10">ยังไม่มีข้อมูลการส่งคำตอบ</td></tr>';
+
+      result.innerHTML = `
+        <h2>Dashboard คะแนนและความเสี่ยง</h2>
+
+        <div class="summary-grid">
+          <div class="summary-box">
+            <div class="num">${summary.total || 0}</div>
+            <div class="label">จำนวนผู้ส่ง</div>
+          </div>
+
+          <div class="summary-box">
+            <div class="num">${summary.avgPercent || 0}%</div>
+            <div class="label">ค่าเฉลี่ย</div>
+          </div>
+
+          <div class="summary-box">
+            <div class="num">${summary.maxScore || 0}</div>
+            <div class="label">คะแนนสูงสุด</div>
+          </div>
+
+          <div class="summary-box">
+            <div class="num">${summary.minScore || 0}</div>
+            <div class="label">คะแนนต่ำสุด</div>
+          </div>
+
+          <div class="summary-box">
+            <div class="num">${summary.suspicious || 0}</div>
+            <div class="label">พฤติกรรมเสี่ยง</div>
+          </div>
+        </div>
+
+        <h3>ข้อมูลนักเรียนทั้งหมด</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ลำดับ</th>
+                <th>เวลา</th>
+                <th>ชั้น</th>
+                <th>ชื่อ-สกุล</th>
+                <th>คะแนน</th>
+                <th>%</th>
+                <th>เวลาใช้</th>
+                <th>ความเสี่ยง</th>
+                <th>สถานะ</th>
+                <th>Security Flags</th>
+              </tr>
+            </thead>
+            <tbody>${tableRows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function downloadCSV() {
+      if (!ADMIN_ROWS.length) {
+        alert('ยังไม่มีข้อมูลสำหรับดาวน์โหลด หรือกรุณาโหลดข้อมูลแอดมินก่อน');
+        return;
+      }
+
+      const header = [
+        'ลำดับ',
+        'เวลา',
+        'ชั้น',
+        'ชื่อ-สกุล',
+        'คะแนนที่ได้',
+        'คะแนนเต็ม',
+        'เปอร์เซ็นต์',
+        'เวลาที่ใช้',
+        'จำนวนแจ้งเตือน',
+        'สถานะ',
+        'Security Flags'
+      ];
+
+      const lines = [
+        header.map(csvEscape).join(','),
+        ...ADMIN_ROWS.map(r => [
+          r.no,
+          r.timestamp,
+          r.className,
+          r.studentName,
+          r.score,
+          r.maxScore,
+          r.percent,
+          r.durationSeconds,
+          r.violationCount,
+          r.status,
+          r.flags
+        ].map(csvEscape).join(','))
+      ];
+
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], {
+        type: 'text/csv;charset=utf-8;'
+      });
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'game_quiz_yes_no_scores.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function showStatus(id, message, type) {
+      const el = document.getElementById(id);
+      el.textContent = message;
+      el.className = 'status ' + type;
+    }
+
+    function escapeHtml(text) {
+      const map = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      };
+
+      return String(text ?? '').replace(/[&<>"']/g, m => map[m]);
+    }
+
+    function csvEscape(value) {
+      const text = String(value ?? '');
+      return `"${text.replace(/"/g, '""')}"`;
+    }
+  </script>
+</body>
+</html>
